@@ -62,7 +62,7 @@ def fetch_skill(url: str) -> str:
         raise ValueError("Source URL is not an approved raw GitHub SKILL.md URL")
     request = Request(url, headers={"User-Agent": "Megan-Skill-Farm/1.0", "Accept": "text/plain"})
     last_error: Exception | None = None
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             with urlopen(request, timeout=30) as response:
                 data = response.read(MAX_SKILL_BYTES + 1)
@@ -76,8 +76,8 @@ def fetch_skill(url: str) -> str:
             last_error = exc
             if isinstance(exc, HTTPError) and exc.code in (404, 410):
                 break
-            if attempt < 2:
-                time.sleep(1.5 * (attempt + 1))
+            if attempt < 4:
+                time.sleep(2 ** (attempt + 1))
     raise RuntimeError(str(last_error or "Download failed"))
 
 
