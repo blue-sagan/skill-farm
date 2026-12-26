@@ -85,7 +85,7 @@ def remove_leading_frontmatter(markdown: str) -> str:
     text = markdown.lstrip("\ufeff")
     if not text.startswith("---"):
         return text.strip()
-    match = re.match(r"^---\\s*\\n.*?\\n---\\s*(?:\\n|$)", text, flags=re.DOTALL)
+    match = re.match(r"^---\s*\n.*?\n---\s*(?:\n|$)", text, flags=re.DOTALL)
     return text[match.end():].strip() if match else text.strip()
 
 
