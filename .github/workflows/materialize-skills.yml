@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Materialize all available Megan skills
-        run: python install_skills.py --workers 8 || true
+        run: python install_skills.py --workers 2 || true
       - name: Commit generated Claude Code skills
         run: |
           git config user.name "github-actions[bot]"
