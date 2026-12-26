@@ -52,7 +52,7 @@ def valid_source_url(url: str) -> bool:
         if parsed.scheme != "https" or parsed.hostname != ALLOWED_HOST:
             return False
         parts = [part for part in parsed.path.split("/") if part]
-        return len(parts) >= 5 and parts[2] in ALLOWED_BRANCHES and parts[-1].lower() == "skill.md"
+        return len(parts) >= 4 and parts[2] in ALLOWED_BRANCHES and parts[-1].lower() == "skill.md"
     except (TypeError, ValueError):
         return False
 
