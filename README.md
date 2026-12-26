@@ -24,6 +24,8 @@ python3 install_skills.py
 
 No third-party Python packages are required. The installer creates one folder per skill, each containing a Claude-compatible `SKILL.md`, under `.claude/skills/`. Open the cloned repository in Claude Code; Claude Code discovers project skills automatically and selects relevant skills as tasks require them.
 
+To install the skills for **all Claude Code projects on this computer** instead of only this repository, use a user-level skills directory:
+
 Useful options:
 
 ```bash
